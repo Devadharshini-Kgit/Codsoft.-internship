@@ -1,0 +1,46 @@
+# Simple To-Do List Application
+
+tasks = []
+
+def show_tasks():
+    if not tasks:
+        print("No tasks yet!")
+    else:
+        print("\nYour Tasks:")
+        for i, task in enumerate(tasks, start=1):
+            print(f"{i}. {task}")
+
+def add_task():
+    task = input("Enter the task: ")
+    tasks.append(task)
+    print(f"'{task}' added successfully!")
+
+def delete_task():
+    show_tasks()
+    if tasks:
+        task_no = int(input("Enter the task number to delete: "))
+        if 1 <= task_no <= len(tasks):
+            removed = tasks.pop(task_no - 1)
+            print(f"'{removed}' deleted successfully!")
+        else:
+            print("Invalid task number.")
+
+def main():
+    while True:
+        print("\nOptions: show | add | delete | exit")
+        choice = input("Choose an option: ").lower()
+        
+        if choice == "show":
+            show_tasks()
+        elif choice == "add":
+            add_task()
+        elif choice == "delete":
+            delete_task()
+        elif choice == "exit":
+            print("Exiting... Bye!")
+            break
+        else:
+            print("Invalid option. Try again!")
+
+if __name__ == "__main__":
+    main()
